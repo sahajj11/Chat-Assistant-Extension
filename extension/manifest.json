@@ -4,7 +4,12 @@
   "version": "1.0.0",
   "description": "AI assistant for chats",
 
-  "permissions": ["activeTab", "storage", "sidePanel"],
+  "permissions": [
+  "activeTab",
+  "storage",
+  "sidePanel",
+  "tabs"
+],
 
   "action": {
     "default_title": "Chat Assistant"
