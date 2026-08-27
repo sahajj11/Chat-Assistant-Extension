@@ -39,10 +39,22 @@ function insertTextIntoInput(text) {
 
   input.focus();
 
-  input.innerText = "";
+  // Select all existing text
+  const selection = window.getSelection();
+  const range = document.createRange();
 
-  input.innerText = text;
+  range.selectNodeContents(input);
 
+  selection.removeAllRanges();
+  selection.addRange(range);
+
+  // Delete existing text
+  document.execCommand("delete", false);
+
+  // Insert new text like user input
+  document.execCommand("insertText", false, text);
+
+  // Trigger input event
   input.dispatchEvent(
     new InputEvent("input", {
       bubbles: true,
